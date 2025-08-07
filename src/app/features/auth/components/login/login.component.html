@@ -1,0 +1,117 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <mat-icon class="login-icon">account_circle</mat-icon>
+      <h1>Welcome Back</h1>
+      <p>Sign in to your Capital Market Broker account</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <!-- Email Field -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput 
+               formControlName="email" 
+               type="email" 
+               placeholder="Enter your email">
+        <mat-icon matSuffix>email</mat-icon>
+        <mat-error *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+          {{ getErrorMessage('email') }}
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Password Field -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput 
+               [type]="showPassword ? 'text' : 'password'"
+               formControlName="password" 
+               placeholder="Enter your password">
+        <button mat-icon-button 
+                matSuffix 
+                type="button"
+                (click)="togglePasswordVisibility()">
+          <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        <mat-error *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+          {{ getErrorMessage('password') }}
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Remember Me & Forgot Password -->
+      <div class="login-options">
+        <mat-checkbox formControlName="rememberMe">
+          Remember me
+        </mat-checkbox>
+        <button type="button" 
+                mat-button 
+                color="primary" 
+                (click)="forgotPassword()">
+          Forgot Password?
+        </button>
+      </div>
+
+      <!-- Login Button -->
+      <button mat-raised-button 
+              color="primary" 
+              type="submit"
+              class="login-button full-width"
+              [disabled]="isLoading">
+        <mat-spinner diameter="20" *ngIf="isLoading"></mat-spinner>
+        <span *ngIf="!isLoading">Sign In</span>
+      </button>
+
+      <!-- Two-Factor Authentication -->
+      <div *ngIf="showTwoFactor" class="two-factor-section">
+        <mat-divider></mat-divider>
+        <h3>Two-Factor Authentication</h3>
+        <p>Please enter the 6-digit code sent to your phone</p>
+        
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Verification Code</mat-label>
+          <input matInput 
+                 formControlName="twoFactorCode" 
+                 placeholder="Enter 6-digit code"
+                 maxlength="6">
+          <mat-icon matSuffix>security</mat-icon>
+        </mat-form-field>
+        
+        <button mat-raised-button 
+                color="primary" 
+                type="button"
+                class="full-width"
+                (click)="onTwoFactorSubmit()"
+                [disabled]="isLoading || !loginForm.get('twoFactorCode')?.value">
+          <mat-spinner diameter="20" *ngIf="isLoading"></mat-spinner>
+          <span *ngIf="!isLoading">Verify</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Register Link -->
+    <div class="register-section">
+      <p>Don't have an account? 
+        <button mat-button color="primary" (click)="register()">
+          Sign up here
+        </button>
+      </p>
+    </div>
+
+    <!-- Security Tips -->
+    <mat-expansion-panel class="security-tips">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <mat-icon>security</mat-icon>
+          Security Tips
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <ul>
+        <li>Never share your login credentials</li>
+        <li>Enable two-factor authentication</li>
+        <li>Use a strong, unique password</li>
+        <li>Log out when using public computers</li>
+        <li>Keep your contact information updated</li>
+      </ul>
+    </mat-expansion-panel>
+  </div>
+</div> 

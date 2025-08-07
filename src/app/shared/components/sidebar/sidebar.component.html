@@ -1,0 +1,34 @@
+<div class="sidebar-container">
+  <div class="sidebar-header">
+    <h3>Navigation</h3>
+  </div>
+
+  <mat-nav-list class="sidebar-menu">
+    <a mat-list-item 
+       *ngFor="let item of menuItems" 
+       [routerLink]="item.route"
+       routerLinkActive="active"
+       class="menu-item">
+      <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+      <span matListItemTitle>{{ item.label }}</span>
+    </a>
+  </mat-nav-list>
+
+  <div class="sidebar-footer">
+    <mat-card class="quick-actions">
+      <mat-card-header>
+        <mat-card-title>Quick Actions</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <button mat-button color="primary" (click)="navigateTo('/auth/login')" class="full-width">
+          <mat-icon>login</mat-icon>
+          Login
+        </button>
+        <button mat-button color="accent" (click)="navigateTo('/auth/register')" class="full-width">
+          <mat-icon>person_add</mat-icon>
+          Register
+        </button>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div> 

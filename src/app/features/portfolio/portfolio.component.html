@@ -1,0 +1,350 @@
+<div class="portfolio-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <h1>Portfolio</h1>
+    <p class="subtitle">Track your investments and performance</p>
+  </div>
+
+  <!-- Portfolio Overview Section -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Portfolio Overview</mat-card-title>
+      <mat-card-subtitle>Your investment summary</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="overview-grid">
+        <div class="overview-card primary">
+          <div class="overview-header">
+            <h3>Total Portfolio Value</h3>
+            <mat-icon>account_balance_wallet</mat-icon>
+          </div>
+          <div class="overview-value">{{ formatCurrency(portfolioOverview.totalValue) }}</div>
+          <div class="overview-change" [class]="getChangeColor(portfolioOverview.dayChange)">
+            <mat-icon>{{ getChangeIcon(portfolioOverview.dayChange) }}</mat-icon>
+            <span>{{ formatCurrency(portfolioOverview.dayChange) }} ({{ formatNumber(portfolioOverview.dayChangePercent) }}%)</span>
+          </div>
+        </div>
+
+        <div class="overview-card">
+          <div class="overview-header">
+            <h3>Total Gain/Loss</h3>
+            <mat-icon>trending_up</mat-icon>
+          </div>
+          <div class="overview-value" [class]="getChangeColor(portfolioOverview.totalGain)">
+            {{ formatCurrency(portfolioOverview.totalGain) }}
+          </div>
+          <div class="overview-subtitle">
+            {{ formatNumber(portfolioOverview.totalGainPercent) }}% return
+          </div>
+        </div>
+
+        <div class="overview-card">
+          <div class="overview-header">
+            <h3>Cash Balance</h3>
+            <mat-icon>account_balance</mat-icon>
+          </div>
+          <div class="overview-value">{{ formatCurrency(portfolioOverview.cashBalance) }}</div>
+          <div class="overview-subtitle">
+            Buying Power: {{ formatCurrency(portfolioOverview.buyingPower) }}
+          </div>
+        </div>
+
+        <div class="overview-card">
+          <div class="overview-header">
+            <h3>Total Shares</h3>
+            <mat-icon>pie_chart</mat-icon>
+          </div>
+          <div class="overview-value">{{ getTotalShares() }}</div>
+          <div class="overview-subtitle">
+            {{ holdings.length }} different stocks
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Holdings Section -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Holdings</mat-card-title>
+      <mat-card-subtitle>Your current stock positions</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="holdings-table">
+        <table mat-table [dataSource]="holdings" class="mat-elevation-z0">
+          <ng-container matColumnDef="symbol">
+            <th mat-header-cell *matHeaderCellDef>Symbol</th>
+            <td mat-cell *matCellDef="let holding">
+              <div class="stock-info">
+                <span class="symbol">{{ holding.symbol }}</span>
+                <span class="name">{{ holding.name }}</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="shares">
+            <th mat-header-cell *matHeaderCellDef>Shares</th>
+            <td mat-cell *matCellDef="let holding">{{ holding.shares }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="avgPrice">
+            <th mat-header-cell *matHeaderCellDef>Avg Price</th>
+            <td mat-cell *matCellDef="let holding">{{ formatCurrency(holding.avgPrice) }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="currentPrice">
+            <th mat-header-cell *matHeaderCellDef>Current Price</th>
+            <td mat-cell *matCellDef="let holding">{{ formatCurrency(holding.currentPrice) }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="marketValue">
+            <th mat-header-cell *matHeaderCellDef>Market Value</th>
+            <td mat-cell *matCellDef="let holding">{{ formatCurrency(holding.marketValue) }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="gain">
+            <th mat-header-cell *matHeaderCellDef>Gain/Loss</th>
+            <td mat-cell *matCellDef="let holding">
+              <div class="gain-cell" [class]="getChangeColor(holding.gain)">
+                <span>{{ formatCurrency(holding.gain) }}</span>
+                <span class="gain-percent">({{ formatNumber(holding.gainPercent) }}%)</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="dayChange">
+            <th mat-header-cell *matHeaderCellDef>Day Change</th>
+            <td mat-cell *matCellDef="let holding">
+              <div class="change-cell" [class]="getChangeColor(holding.dayChange)">
+                <mat-icon>{{ getChangeIcon(holding.dayChange) }}</mat-icon>
+                <span>{{ formatCurrency(holding.dayChange) }} ({{ formatNumber(holding.dayChangePercent) }}%)</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="['symbol', 'shares', 'avgPrice', 'currentPrice', 'marketValue', 'gain', 'dayChange']"></tr>
+          <tr mat-row *matRowDef="let row; columns: ['symbol', 'shares', 'avgPrice', 'currentPrice', 'marketValue', 'gain', 'dayChange'];"></tr>
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Recent Trades Section -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Recent Trades</mat-card-title>
+      <mat-card-subtitle>Your latest trading activity</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="trades-table">
+        <table mat-table [dataSource]="recentTrades" class="mat-elevation-z0">
+          <ng-container matColumnDef="date">
+            <th mat-header-cell *matHeaderCellDef>Date</th>
+            <td mat-cell *matCellDef="let trade">
+              <div class="trade-date">
+                <span class="date">{{ trade.date }}</span>
+                <span class="time">{{ trade.time }}</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="symbol">
+            <th mat-header-cell *matHeaderCellDef>Symbol</th>
+            <td mat-cell *matCellDef="let trade">{{ trade.symbol }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="action">
+            <th mat-header-cell *matHeaderCellDef>Action</th>
+            <td mat-cell *matCellDef="let trade">
+              <span class="action-badge" [class]="getActionColor(trade.action)">
+                {{ trade.action }}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="shares">
+            <th mat-header-cell *matHeaderCellDef>Shares</th>
+            <td mat-cell *matCellDef="let trade">{{ trade.shares }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="price">
+            <th mat-header-cell *matHeaderCellDef>Price</th>
+            <td mat-cell *matCellDef="let trade">{{ formatCurrency(trade.price) }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="total">
+            <th mat-header-cell *matHeaderCellDef>Total</th>
+            <td mat-cell *matCellDef="let trade">{{ formatCurrency(trade.total) }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let trade">
+              <span class="status-badge" [class]="getStatusColor(trade.status)">
+                {{ trade.status }}
+              </span>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="['date', 'symbol', 'action', 'shares', 'price', 'total', 'status']"></tr>
+          <tr mat-row *matRowDef="let row; columns: ['date', 'symbol', 'action', 'shares', 'price', 'total', 'status'];" (click)="selectTrade(row)"></tr>
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Performance and Analytics Grid -->
+  <div class="analytics-grid">
+    <!-- Top Performers -->
+    <mat-card class="section-card">
+      <mat-card-header>
+        <mat-card-title>Top Performers</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="performers-list">
+          <div *ngFor="let holding of getTopGainers()" class="performer-item">
+            <div class="performer-info">
+              <span class="symbol">{{ holding.symbol }}</span>
+              <span class="name">{{ holding.name }}</span>
+            </div>
+            <div class="performer-gain positive">
+              <span>{{ formatCurrency(holding.gain) }}</span>
+              <span class="gain-percent">({{ formatNumber(holding.gainPercent) }}%)</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Sector Allocation -->
+    <mat-card class="section-card">
+      <mat-card-header>
+        <mat-card-title>Sector Allocation</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="sector-list">
+          <div *ngFor="let sector of sectorAllocation" class="sector-item">
+            <div class="sector-info">
+              <div class="sector-color" [style.background-color]="getSectorColor(sector.sector)"></div>
+              <span class="sector-name">{{ sector.sector }}</span>
+            </div>
+            <div class="sector-details">
+              <span class="sector-percentage">{{ formatNumber(sector.percentage) }}%</span>
+              <span class="sector-value">{{ formatCurrency(sector.value) }}</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Risk Metrics Section -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Risk Metrics</mat-card-title>
+      <mat-card-subtitle>Portfolio risk analysis</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="risk-metrics-grid">
+        <div class="metric-item">
+          <div class="metric-label">Beta</div>
+          <div class="metric-value">{{ formatNumber(riskMetrics.beta) }}</div>
+          <div class="metric-description">Portfolio volatility vs market</div>
+        </div>
+
+        <div class="metric-item">
+          <div class="metric-label">Alpha</div>
+          <div class="metric-value">{{ formatNumber(riskMetrics.alpha) }}%</div>
+          <div class="metric-description">Excess return vs benchmark</div>
+        </div>
+
+        <div class="metric-item">
+          <div class="metric-label">Sharpe Ratio</div>
+          <div class="metric-value">{{ formatNumber(riskMetrics.sharpeRatio) }}</div>
+          <div class="metric-description">Risk-adjusted return</div>
+        </div>
+
+        <div class="metric-item">
+          <div class="metric-label">Max Drawdown</div>
+          <div class="metric-value negative">{{ formatNumber(riskMetrics.maxDrawdown) }}%</div>
+          <div class="metric-description">Largest peak-to-trough decline</div>
+        </div>
+
+        <div class="metric-item">
+          <div class="metric-label">Volatility</div>
+          <div class="metric-value">{{ formatNumber(riskMetrics.volatility) }}%</div>
+          <div class="metric-description">Annualized volatility</div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Quick Actions -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Quick Actions</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="quick-actions">
+        <button mat-raised-button color="primary" routerLink="/trading">
+          <mat-icon>add_shopping_cart</mat-icon>
+          Place Trade
+        </button>
+        <button mat-raised-button color="accent" routerLink="/market">
+          <mat-icon>trending_up</mat-icon>
+          View Market
+        </button>
+        <button mat-raised-button color="warn" routerLink="/funding">
+          <mat-icon>account_balance</mat-icon>
+          Deposit/Withdraw
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Trade Details Dialog -->
+  <div *ngIf="showTradeDetails" class="trade-details-overlay" (click)="closeTradeDetails()">
+    <div class="trade-details-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Trade Details</h2>
+        <button mat-icon-button (click)="closeTradeDetails()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      <div class="modal-content" *ngIf="selectedTrade">
+        <div class="trade-detail-item">
+          <span class="label">Symbol:</span>
+          <span class="value">{{ selectedTrade.symbol }}</span>
+        </div>
+        <div class="trade-detail-item">
+          <span class="label">Action:</span>
+          <span class="value action-badge" [class]="getActionColor(selectedTrade.action)">
+            {{ selectedTrade.action }}
+          </span>
+        </div>
+        <div class="trade-detail-item">
+          <span class="label">Shares:</span>
+          <span class="value">{{ selectedTrade.shares }}</span>
+        </div>
+        <div class="trade-detail-item">
+          <span class="label">Price:</span>
+          <span class="value">{{ formatCurrency(selectedTrade.price) }}</span>
+        </div>
+        <div class="trade-detail-item">
+          <span class="label">Total:</span>
+          <span class="value">{{ formatCurrency(selectedTrade.total) }}</span>
+        </div>
+        <div class="trade-detail-item">
+          <span class="label">Date:</span>
+          <span class="value">{{ selectedTrade.date }} at {{ selectedTrade.time }}</span>
+        </div>
+        <div class="trade-detail-item">
+          <span class="label">Status:</span>
+          <span class="value status-badge" [class]="getStatusColor(selectedTrade.status)">
+            {{ selectedTrade.status }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

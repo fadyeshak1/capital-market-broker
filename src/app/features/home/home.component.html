@@ -1,0 +1,93 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        Your Trusted Partner in 
+        <span class="highlight">Capital Markets</span>
+      </h1>
+      <p class="hero-description">
+        Access real-time market data, advanced trading tools, and comprehensive educational resources. 
+        Start your investment journey with confidence.
+      </p>
+      <div class="hero-actions">
+        <button mat-raised-button color="primary" size="large" (click)="navigateTo('/auth/register')">
+          <mat-icon>person_add</mat-icon>
+          Get Started
+        </button>
+        <button mat-stroked-button color="primary" size="large" (click)="navigateTo('/education')">
+          <mat-icon>school</mat-icon>
+          Learn More
+        </button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <mat-icon class="hero-icon">trending_up</mat-icon>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <h2 class="section-title">Platform Features</h2>
+    <div class="features-grid">
+      <mat-card *ngFor="let feature of features" 
+                class="feature-card" 
+                [routerLink]="feature.route"
+                routerLinkActive="active">
+        <mat-card-header>
+          <mat-icon mat-card-avatar [color]="feature.color">{{ feature.icon }}</mat-icon>
+          <mat-card-title>{{ feature.title }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ feature.description }}</p>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-button color="primary">
+            Explore
+            <mat-icon>arrow_forward</mat-icon>
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </section>
+
+  <!-- Market Overview Section -->
+  <section class="market-section">
+    <h2 class="section-title">Market Overview</h2>
+    <div class="market-grid">
+      <mat-card *ngFor="let stock of marketData" class="stock-card">
+        <mat-card-header>
+          <mat-card-title>{{ stock.symbol }}</mat-card-title>
+          <mat-card-subtitle>{{ stock.name }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="stock-price">
+            <span class="price">${{ stock.price.toFixed(2) }}</span>
+            <span class="change" [ngClass]="getChangeColor(stock.change)">
+              {{ stock.change >= 0 ? '+' : '' }}{{ stock.change.toFixed(2) }}
+              ({{ stock.changePercent >= 0 ? '+' : '' }}{{ stock.changePercent.toFixed(2) }}%)
+            </span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </section>
+
+  <!-- Call to Action Section -->
+  <section class="cta-section">
+    <mat-card class="cta-card">
+      <mat-card-content>
+        <h2>Ready to Start Trading?</h2>
+        <p>Join thousands of investors who trust our platform for their trading needs.</p>
+        <div class="cta-actions">
+          <button mat-raised-button color="primary" size="large" (click)="navigateTo('/auth/register')">
+            Open Account
+          </button>
+          <button mat-stroked-button color="primary" size="large" (click)="navigateTo('/support')">
+            Contact Support
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </section>
+</div> 

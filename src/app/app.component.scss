@@ -1,0 +1,53 @@
+.sidenav-container {
+  height: 100vh;
+  background-color: var(--background-color);
+}
+
+.sidenav {
+  width: 250px;
+  background-color: var(--surface-color);
+  border-right: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.sidenav-content {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  min-height: calc(100vh - 140px); // Account for navbar and footer
+}
+
+.chatbot-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .sidenav {
+    width: 200px;
+  }
+  
+  .main-content {
+    padding: 10px;
+  }
+  
+  .chatbot-container {
+    bottom: 10px;
+    right: 10px;
+  }
+}
+
+// Dark theme adjustments
+[data-theme="dark"] {
+  .sidenav {
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+  }
+} 
