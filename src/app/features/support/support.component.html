@@ -1,0 +1,292 @@
+<div class="support-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <h1>Support Center</h1>
+    <p class="subtitle">We're here to help you with any questions or issues</p>
+  </div>
+
+  <!-- Contact Options -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Get Help</mat-card-title>
+      <mat-card-subtitle>Choose your preferred way to contact us</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="contact-options-grid">
+        <mat-card 
+          *ngFor="let option of contactOptions" 
+          class="contact-option-card"
+          [class]="option.title.toLowerCase().replace(' ', '-')">
+          <mat-card-header>
+            <mat-card-title>
+              <mat-icon>{{ option.icon }}</mat-icon>
+              {{ option.title }}
+            </mat-card-title>
+            <mat-card-subtitle>{{ option.description }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="contact-details">
+              <div class="detail-item">
+                <span class="label">Availability:</span>
+                <span class="value">{{ option.availability }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Response Time:</span>
+                <span class="value">{{ option.responseTime }}</span>
+              </div>
+            </div>
+            <button 
+              mat-raised-button 
+              color="primary" 
+              class="contact-button"
+              (click)="option.title === 'Live Chat' ? startLiveChat() : 
+                       option.title === 'Phone Support' ? callSupport() : 
+                       sendEmail()">
+              {{ option.action }}
+            </button>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Quick Actions -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Quick Actions</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="quick-actions">
+        <button mat-raised-button color="primary" (click)="showTicketFormModal()">
+          <mat-icon>add</mat-icon>
+          Create Support Ticket
+        </button>
+        <button mat-raised-button color="accent" (click)="showDocumentUploadModal()">
+          <mat-icon>upload_file</mat-icon>
+          Upload Documents
+        </button>
+        <button mat-raised-button color="warn" routerLink="/education">
+          <mat-icon>school</mat-icon>
+          View Help Center
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Support Categories -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Support Categories</mat-card-title>
+      <mat-card-subtitle>Find help for specific issues</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="categories-grid">
+        <mat-card 
+          *ngFor="let category of supportCategories" 
+          class="category-card"
+          (click)="selectCategory(category.category)">
+          <mat-card-header>
+            <mat-card-title>
+              <mat-icon>{{ category.icon }}</mat-icon>
+              {{ category.category }}
+            </mat-card-title>
+            <mat-card-subtitle>{{ category.description }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="subcategories">
+              <span 
+                *ngFor="let subcategory of category.subcategories" 
+                class="subcategory-tag">
+                {{ subcategory }}
+              </span>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- FAQ Section -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Frequently Asked Questions</mat-card-title>
+      <mat-card-subtitle>Quick answers to common questions</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-accordion>
+        <mat-expansion-panel 
+          *ngFor="let faq of faqItems" 
+          class="faq-panel">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              {{ faq.question }}
+            </mat-panel-title>
+            <mat-panel-description>
+              <span class="faq-category">{{ faq.category }}</span>
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+          <p class="faq-answer">{{ faq.answer }}</p>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Support Ticket Modal -->
+  <div *ngIf="showTicketForm" class="modal-overlay" (click)="closeTicketForm()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Create Support Ticket</h2>
+        <button mat-icon-button (click)="closeTicketForm()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      <form [formGroup]="ticketForm" (ngSubmit)="submitTicket()" class="ticket-form">
+        <div class="form-section">
+          <h3>Category Selection</h3>
+          <div class="category-selection">
+            <div class="category-buttons">
+              <button 
+                *ngFor="let category of supportCategories"
+                type="button"
+                mat-stroked-button
+                [class.selected]="selectedCategory === category.category"
+                (click)="selectCategory(category.category)">
+                <mat-icon>{{ category.icon }}</mat-icon>
+                {{ category.category }}
+              </button>
+            </div>
+            
+            <div *ngIf="selectedCategory" class="subcategory-selection">
+              <h4>Subcategory</h4>
+              <div class="subcategory-buttons">
+                <button 
+                  *ngFor="let subcategory of getSubcategories()"
+                  type="button"
+                  mat-stroked-button
+                  [class.selected]="selectedSubcategory === subcategory"
+                  (click)="selectSubcategory(subcategory)">
+                  {{ subcategory }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Ticket Details</h3>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Subject</mat-label>
+            <input matInput formControlName="subject" placeholder="Brief description of your issue">
+            <mat-error *ngIf="ticketForm.get('subject')?.hasError('required')">
+              Subject is required
+            </mat-error>
+            <mat-error *ngIf="ticketForm.get('subject')?.hasError('minlength')">
+              Subject must be at least 10 characters
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Description</mat-label>
+            <textarea 
+              matInput 
+              formControlName="description" 
+              rows="5"
+              placeholder="Please provide detailed information about your issue...">
+            </textarea>
+            <mat-error *ngIf="ticketForm.get('description')?.hasError('required')">
+              Description is required
+            </mat-error>
+            <mat-error *ngIf="ticketForm.get('description')?.hasError('minlength')">
+              Description must be at least 50 characters
+            </mat-error>
+          </mat-form-field>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Priority</mat-label>
+              <mat-select formControlName="priority">
+                <mat-option value="low">Low</mat-option>
+                <mat-option value="medium">Medium</mat-option>
+                <mat-option value="high">High</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Preferred Contact Method</mat-label>
+              <mat-select formControlName="contactMethod">
+                <mat-option value="email">Email</mat-option>
+                <mat-option value="phone">Phone</mat-option>
+                <mat-option value="chat">Live Chat</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" mat-button (click)="closeTicketForm()">Cancel</button>
+          <button type="submit" mat-raised-button color="primary" [disabled]="!ticketForm.valid">
+            Submit Ticket
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Document Upload Modal -->
+  <div *ngIf="showDocumentUpload" class="modal-overlay" (click)="closeDocumentUpload()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Upload Documents</h2>
+        <button mat-icon-button (click)="closeDocumentUpload()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      <div class="upload-content">
+        <div class="upload-section">
+          <h3>Select Files</h3>
+          <p>Upload documents related to your support request (ID, utility bills, etc.)</p>
+          
+          <div class="file-upload-area">
+            <input 
+              type="file" 
+              multiple 
+              (change)="onFileSelected($event)"
+              id="fileInput"
+              style="display: none;">
+            <label for="fileInput" class="upload-button">
+              <mat-icon>cloud_upload</mat-icon>
+              <span>Choose Files</span>
+            </label>
+          </div>
+
+          <div *ngIf="uploadedFiles.length > 0" class="uploaded-files">
+            <h4>Selected Files:</h4>
+            <div *ngFor="let file of uploadedFiles" class="file-item">
+              <div class="file-info">
+                <mat-icon>description</mat-icon>
+                <div class="file-details">
+                  <span class="file-name">{{ file.name }}</span>
+                  <span class="file-size">{{ getFileSize(file) }}</span>
+                </div>
+              </div>
+              <button mat-icon-button color="warn" (click)="removeFile(file)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="upload-actions">
+          <button mat-button (click)="closeDocumentUpload()">Cancel</button>
+          <button 
+            mat-raised-button 
+            color="primary" 
+            (click)="uploadDocuments()"
+            [disabled]="uploadedFiles.length === 0">
+            Upload Documents
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

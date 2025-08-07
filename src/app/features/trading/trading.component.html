@@ -1,0 +1,209 @@
+<div class="trading-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <h1>Trading Support</h1>
+    <p class="subtitle">Learn how to trade effectively and understand our platform</p>
+  </div>
+
+  <!-- Trading Hours & Commission Section -->
+  <div class="info-grid">
+    <!-- Trading Hours Card -->
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>schedule</mat-icon>
+          Trading Hours
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="hours-grid">
+          <div class="hour-item">
+            <span class="label">Market Hours:</span>
+            <span class="value">{{ tradingHours.marketOpen }} - {{ tradingHours.marketClose }}</span>
+          </div>
+          <div class="hour-item">
+            <span class="label">Pre-Market:</span>
+            <span class="value">{{ tradingHours.preMarket }}</span>
+          </div>
+          <div class="hour-item">
+            <span class="label">After Hours:</span>
+            <span class="value">{{ tradingHours.afterHours }}</span>
+          </div>
+          <div class="hour-item">
+            <span class="label">Timezone:</span>
+            <span class="value">{{ tradingHours.timezone }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Commission & Fees Card -->
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>attach_money</mat-icon>
+          Commission & Fees
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="fees-grid">
+          <div class="fee-item">
+            <span class="label">Stock Trades:</span>
+            <span class="value">{{ commissionRates.stockTrades }}</span>
+          </div>
+          <div class="fee-item">
+            <span class="label">Options:</span>
+            <span class="value">{{ commissionRates.optionsTrades }}</span>
+          </div>
+          <div class="fee-item">
+            <span class="label">ETFs:</span>
+            <span class="value">{{ commissionRates.etfs }}</span>
+          </div>
+          <div class="fee-item">
+            <span class="label">Bonds:</span>
+            <span class="value">{{ commissionRates.bonds }}</span>
+          </div>
+          <div class="fee-item">
+            <span class="label">Minimum Deposit:</span>
+            <span class="value">{{ commissionRates.minimumDeposit }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Order Types Section -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Order Types Explained</mat-card-title>
+      <mat-card-subtitle>Understand different ways to place trades</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="order-types-grid">
+        <mat-card 
+          *ngFor="let orderType of orderTypes" 
+          class="order-type-card"
+          [class.selected]="selectedOrderType === orderType.type"
+          (click)="selectOrderType(orderType.type)">
+          <mat-card-header>
+            <mat-card-title>{{ orderType.type }}</mat-card-title>
+            <mat-card-subtitle>{{ orderType.description }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content *ngIf="selectedOrderType === orderType.type">
+            <div class="order-details">
+              <div class="pros-cons">
+                <div class="pros">
+                  <h4>Pros:</h4>
+                  <ul>
+                    <li *ngFor="let pro of orderType.pros">{{ pro }}</li>
+                  </ul>
+                </div>
+                <div class="cons">
+                  <h4>Cons:</h4>
+                  <ul>
+                    <li *ngFor="let con of orderType.cons">{{ con }}</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="best-for">
+                <h4>Best For:</h4>
+                <p>{{ orderType.bestFor }}</p>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Trading Process Section -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Trading Process</mat-card-title>
+      <mat-card-subtitle>Follow these steps for successful trading</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="steps-grid">
+        <div *ngFor="let step of tradingSteps" class="step-item">
+          <div class="step-number">{{ step.step }}</div>
+          <div class="step-content">
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Risk Management Section -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Risk Management</mat-card-title>
+      <mat-card-subtitle>Essential tips for managing trading risk</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <button mat-button (click)="toggleRiskManagement()">
+        <mat-icon>{{ showRiskManagement ? 'expand_less' : 'expand_more' }}</mat-icon>
+        {{ showRiskManagement ? 'Hide' : 'Show' }} Risk Management Tips
+      </button>
+      
+      <div *ngIf="showRiskManagement" class="risk-tips">
+        <mat-list>
+          <mat-list-item *ngFor="let tip of riskManagementTips">
+            <mat-icon matListItemIcon>security</mat-icon>
+            <div matListItemTitle>{{ tip }}</div>
+          </mat-list-item>
+        </mat-list>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Chatbot Sample Dialogs -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Sample Chatbot Conversations</mat-card-title>
+      <mat-card-subtitle>See how our chatbot can help with trading questions</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="chatbot-dialogs">
+        <div *ngFor="let dialog of chatbotDialogs" class="dialog-item">
+          <div class="user-message">
+            <mat-icon>person</mat-icon>
+            <div class="message-content">
+              <strong>User:</strong> {{ dialog.user }}
+            </div>
+          </div>
+          <div class="bot-message">
+            <mat-icon>smart_toy</mat-icon>
+            <div class="message-content">
+              <strong>Chatbot:</strong> {{ dialog.bot }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Quick Actions -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Quick Actions</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="quick-actions">
+        <button mat-raised-button color="primary" routerLink="/market">
+          <mat-icon>trending_up</mat-icon>
+          View Market Data
+        </button>
+        <button mat-raised-button color="accent" routerLink="/portfolio">
+          <mat-icon>account_balance_wallet</mat-icon>
+          Check Portfolio
+        </button>
+        <button mat-raised-button color="warn" routerLink="/support">
+          <mat-icon>support_agent</mat-icon>
+          Get Support
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div> 

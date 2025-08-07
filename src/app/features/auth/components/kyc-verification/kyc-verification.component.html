@@ -1,0 +1,365 @@
+<div class="kyc-verification-container">
+  <div class="kyc-verification-card">
+    <div class="kyc-verification-header">
+      <h1>KYC Verification</h1>
+      <p>Complete your Know Your Customer verification to start trading</p>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-section">
+      <mat-progress-bar 
+        [value]="getStepProgress()" 
+        color="primary"
+        class="progress-bar">
+      </mat-progress-bar>
+      <div class="step-indicators">
+        <span class="step" [class.active]="currentStep >= 1">1. Personal Info</span>
+        <span class="step" [class.active]="currentStep >= 2">2. Address</span>
+        <span class="step" [class.active]="currentStep >= 3">3. Financial</span>
+        <span class="step" [class.active]="currentStep >= 4">4. Documents</span>
+      </div>
+    </div>
+
+    <form [formGroup]="kycForm" (ngSubmit)="onSubmit()" class="kyc-form">
+      
+      <!-- Step 1: Personal Information -->
+      <div *ngIf="currentStep === 1" class="form-step">
+        <h2>Personal Information</h2>
+        <p>Please provide your personal details for verification purposes.</p>
+        
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Full Name</mat-label>
+            <input matInput formControlName="fullName" placeholder="Enter your full name">
+            <mat-error *ngIf="kycForm.get('fullName')?.hasError('required')">
+              Full name is required
+            </mat-error>
+            <mat-error *ngIf="kycForm.get('fullName')?.hasError('minlength')">
+              Full name must be at least 2 characters
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Date of Birth</mat-label>
+            <input matInput [matDatepicker]="dobPicker" formControlName="dateOfBirth" placeholder="Choose your date of birth">
+            <mat-datepicker-toggle matSuffix [for]="dobPicker"></mat-datepicker-toggle>
+            <mat-datepicker #dobPicker></mat-datepicker>
+            <mat-error *ngIf="kycForm.get('dateOfBirth')?.hasError('required')">
+              Date of birth is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Nationality</mat-label>
+            <input matInput formControlName="nationality" placeholder="Enter your nationality">
+            <mat-error *ngIf="kycForm.get('nationality')?.hasError('required')">
+              Nationality is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Passport Number</mat-label>
+            <input matInput formControlName="passportNumber" placeholder="Enter your passport number">
+            <mat-error *ngIf="kycForm.get('passportNumber')?.hasError('required')">
+              Passport number is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Step 2: Address Information -->
+      <div *ngIf="currentStep === 2" class="form-step">
+        <h2>Address Information</h2>
+        <p>Please provide your current residential address.</p>
+        
+        <mat-form-field appearance="outline" class="form-field full-width">
+          <mat-label>Address Line 1</mat-label>
+          <input matInput formControlName="addressLine1" placeholder="Enter your street address">
+          <mat-error *ngIf="kycForm.get('addressLine1')?.hasError('required')">
+            Address is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field full-width">
+          <mat-label>Address Line 2 (Optional)</mat-label>
+          <input matInput formControlName="addressLine2" placeholder="Apartment, suite, etc. (optional)">
+        </mat-form-field>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>City</mat-label>
+            <input matInput formControlName="city" placeholder="Enter your city">
+            <mat-error *ngIf="kycForm.get('city')?.hasError('required')">
+              City is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>State/Province</mat-label>
+            <input matInput formControlName="state" placeholder="Enter your state">
+            <mat-error *ngIf="kycForm.get('state')?.hasError('required')">
+              State is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Postal Code</mat-label>
+            <input matInput formControlName="postalCode" placeholder="Enter postal code">
+            <mat-error *ngIf="kycForm.get('postalCode')?.hasError('required')">
+              Postal code is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Country</mat-label>
+            <input matInput formControlName="country" placeholder="Enter your country">
+            <mat-error *ngIf="kycForm.get('country')?.hasError('required')">
+              Country is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Phone Number</mat-label>
+            <input matInput formControlName="phoneNumber" placeholder="Enter your phone number">
+            <mat-icon matSuffix>phone</mat-icon>
+            <mat-error *ngIf="kycForm.get('phoneNumber')?.hasError('required')">
+              Phone number is required
+            </mat-error>
+            <mat-error *ngIf="kycForm.get('phoneNumber')?.hasError('pattern')">
+              Please enter a valid phone number
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Email Address</mat-label>
+            <input matInput formControlName="email" type="email" placeholder="Enter your email address">
+            <mat-icon matSuffix>email</mat-icon>
+            <mat-error *ngIf="kycForm.get('email')?.hasError('required')">
+              Email is required
+            </mat-error>
+            <mat-error *ngIf="kycForm.get('email')?.hasError('email')">
+              Please enter a valid email address
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Step 3: Financial Information -->
+      <div *ngIf="currentStep === 3" class="form-step">
+        <h2>Financial Information</h2>
+        <p>Please provide information about your employment and investment experience.</p>
+        
+        <mat-form-field appearance="outline" class="form-field full-width">
+          <mat-label>Employment Status</mat-label>
+          <mat-select formControlName="employmentStatus">
+            <mat-option *ngFor="let option of getEmploymentStatusOptions()" [value]="option.value">
+              {{ option.label }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="kycForm.get('employmentStatus')?.hasError('required')">
+            Employment status is required
+          </mat-error>
+        </mat-form-field>
+
+        <div class="form-row" *ngIf="kycForm.get('employmentStatus')?.value === 'employed'">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Employer Name</mat-label>
+            <input matInput formControlName="employerName" placeholder="Enter employer name">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Job Title</mat-label>
+            <input matInput formControlName="jobTitle" placeholder="Enter your job title">
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="form-field full-width">
+          <mat-label>Annual Income</mat-label>
+          <mat-select formControlName="annualIncome">
+            <mat-option value="under_25000">Under $25,000</mat-option>
+            <mat-option value="25000_50000">$25,000 - $50,000</mat-option>
+            <mat-option value="50000_100000">$50,000 - $100,000</mat-option>
+            <mat-option value="100000_250000">$100,000 - $250,000</mat-option>
+            <mat-option value="over_250000">Over $250,000</mat-option>
+          </mat-select>
+          <mat-error *ngIf="kycForm.get('annualIncome')?.hasError('required')">
+            Annual income is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field full-width">
+          <mat-label>Investment Experience</mat-label>
+          <mat-select formControlName="investmentExperience">
+            <mat-option *ngFor="let option of getInvestmentExperienceOptions()" [value]="option.value">
+              {{ option.label }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="kycForm.get('investmentExperience')?.hasError('required')">
+            Investment experience is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field full-width">
+          <mat-label>Investment Goals</mat-label>
+          <textarea matInput formControlName="investmentGoals" placeholder="Describe your investment goals and objectives" rows="3"></textarea>
+          <mat-error *ngIf="kycForm.get('investmentGoals')?.hasError('required')">
+            Investment goals are required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field full-width">
+          <mat-label>Risk Tolerance</mat-label>
+          <mat-select formControlName="riskTolerance">
+            <mat-option *ngFor="let option of getRiskToleranceOptions()" [value]="option.value">
+              {{ option.label }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="kycForm.get('riskTolerance')?.hasError('required')">
+            Risk tolerance is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Step 4: Document Upload -->
+      <div *ngIf="currentStep === 4" class="form-step">
+        <h2>Document Upload</h2>
+        <p>Please upload the required documents for verification. All documents must be clear and legible.</p>
+        
+        <div class="document-upload-section">
+          <div class="document-card">
+            <h3>Identity Document</h3>
+            <p>Upload a valid government-issued ID (passport, national ID, or driver's license)</p>
+            
+            <div class="upload-area" *ngIf="!uploadedDocuments['idDocument']">
+              <input type="file" #idFileInput (change)="onFileSelected($event, 'idDocument')" accept=".jpg,.jpeg,.png,.pdf" style="display: none;">
+              <button mat-stroked-button (click)="idFileInput.click()" class="upload-button">
+                <mat-icon>cloud_upload</mat-icon>
+                Choose File
+              </button>
+              <p class="upload-hint">JPG, PNG, or PDF (max 5MB)</p>
+            </div>
+            
+            <div class="uploaded-file" *ngIf="uploadedDocuments['idDocument']">
+              <mat-icon>description</mat-icon>
+              <span>{{ uploadedDocuments['idDocument'].name }}</span>
+              <button mat-icon-button (click)="removeFile('idDocument')" color="warn">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+
+          <div class="document-card">
+            <h3>Address Verification</h3>
+            <p>Upload a recent utility bill or bank statement showing your address</p>
+            
+            <div class="upload-area" *ngIf="!uploadedDocuments['addressDocument']">
+              <input type="file" #addressFileInput (change)="onFileSelected($event, 'addressDocument')" accept=".jpg,.jpeg,.png,.pdf" style="display: none;">
+              <button mat-stroked-button (click)="addressFileInput.click()" class="upload-button">
+                <mat-icon>cloud_upload</mat-icon>
+                Choose File
+              </button>
+              <p class="upload-hint">JPG, PNG, or PDF (max 5MB)</p>
+            </div>
+            
+            <div class="uploaded-file" *ngIf="uploadedDocuments['addressDocument']">
+              <mat-icon>description</mat-icon>
+              <span>{{ uploadedDocuments['addressDocument'].name }}</span>
+              <button mat-icon-button (click)="removeFile('addressDocument')" color="warn">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="terms-section">
+          <mat-checkbox formControlName="acceptTerms" color="primary">
+            I accept the <a href="#" class="link">Terms and Conditions</a> and <a href="#" class="link">Privacy Policy</a>
+          </mat-checkbox>
+          <mat-error *ngIf="kycForm.get('acceptTerms')?.hasError('required') && kycForm.get('acceptTerms')?.touched">
+            You must accept the terms and conditions
+          </mat-error>
+        </div>
+
+        <div class="terms-section">
+          <mat-checkbox formControlName="confirmAccuracy" color="primary">
+            I confirm that all information provided is accurate and complete
+          </mat-checkbox>
+          <mat-error *ngIf="kycForm.get('confirmAccuracy')?.hasError('required') && kycForm.get('confirmAccuracy')?.touched">
+            You must confirm the accuracy of your information
+          </mat-error>
+        </div>
+
+        <div class="terms-section">
+          <mat-checkbox formControlName="consentToVerification" color="primary">
+            I consent to the verification of my identity and documents
+          </mat-checkbox>
+          <mat-error *ngIf="kycForm.get('consentToVerification')?.hasError('required') && kycForm.get('consentToVerification')?.touched">
+            You must consent to verification
+          </mat-error>
+        </div>
+
+        <div class="security-notice">
+          <mat-card>
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>security</mat-icon>
+                Security Notice
+              </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <p>Your documents are encrypted and stored securely. We use industry-standard security measures to protect your information.</p>
+              <ul>
+                <li>Documents are encrypted during transmission</li>
+                <li>Access is restricted to authorized personnel only</li>
+                <li>Documents are deleted after verification is complete</li>
+                <li>We comply with all data protection regulations</li>
+              </ul>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <div class="form-actions">
+        <button 
+          *ngIf="currentStep > 1" 
+          type="button" 
+          mat-stroked-button 
+          (click)="previousStep()"
+          class="action-button">
+          <mat-icon>arrow_back</mat-icon>
+          Previous
+        </button>
+
+        <button 
+          *ngIf="currentStep < totalSteps" 
+          type="button" 
+          mat-raised-button 
+          color="primary" 
+          (click)="nextStep()"
+          [disabled]="!isStepValid(currentStep)"
+          class="action-button">
+          Next
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+
+        <button 
+          *ngIf="currentStep === totalSteps" 
+          type="submit" 
+          mat-raised-button 
+          color="primary" 
+          [disabled]="kycForm.invalid || isLoading"
+          class="action-button">
+          <mat-spinner *ngIf="isLoading" diameter="20" class="spinner"></mat-spinner>
+          <span *ngIf="!isLoading">Submit KYC Verification</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div> 

@@ -1,0 +1,59 @@
+<mat-toolbar color="primary" class="navbar">
+  <button mat-icon-button (click)="onMenuToggle()" class="menu-button">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <div class="navbar-brand" (click)="navigateTo('/home')">
+    <mat-icon class="brand-icon">trending_up</mat-icon>
+    <span class="brand-text">Capital Market Broker</span>
+  </div>
+
+  <div class="navbar-spacer"></div>
+
+  <!-- Desktop Navigation -->
+  <nav class="desktop-nav hide-mobile">
+    <button mat-button (click)="navigateTo('/market')">
+      <mat-icon>show_chart</mat-icon>
+      Market
+    </button>
+    <button mat-button (click)="navigateTo('/trading')">
+      <mat-icon>swap_horiz</mat-icon>
+      Trading
+    </button>
+    <button mat-button (click)="navigateTo('/portfolio')">
+      <mat-icon>account_balance_wallet</mat-icon>
+      Portfolio
+    </button>
+    <button mat-button (click)="navigateTo('/education')">
+      <mat-icon>school</mat-icon>
+      Education
+    </button>
+  </nav>
+
+  <!-- User Actions -->
+  <div class="user-actions">
+    <button mat-icon-button (click)="onThemeToggle()" matTooltip="Toggle Theme">
+      <mat-icon>brightness_4</mat-icon>
+    </button>
+    
+    <button mat-button [matMenuTriggerFor]="userMenu" class="user-menu-button">
+      <mat-icon>account_circle</mat-icon>
+      <span class="hide-mobile">Account</span>
+    </button>
+    
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item (click)="navigateTo('/auth/login')">
+        <mat-icon>login</mat-icon>
+        <span>Login</span>
+      </button>
+      <button mat-menu-item (click)="navigateTo('/auth/register')">
+        <mat-icon>person_add</mat-icon>
+        <span>Register</span>
+      </button>
+      <button mat-menu-item (click)="navigateTo('/support')">
+        <mat-icon>help</mat-icon>
+        <span>Support</span>
+      </button>
+    </mat-menu>
+  </div>
+</mat-toolbar> 

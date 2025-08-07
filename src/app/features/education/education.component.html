@@ -1,0 +1,246 @@
+<div class="education-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <h1>Education Center</h1>
+    <p class="subtitle">Learn the fundamentals of trading and investing</p>
+  </div>
+
+  <!-- Learning Categories -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Learning Paths</mat-card-title>
+      <mat-card-subtitle>Choose your learning journey</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="category-tabs">
+        <button 
+          mat-raised-button 
+          [class.active]="selectedCategory === 'basics'"
+          (click)="selectCategory('basics')">
+          <mat-icon>school</mat-icon>
+          Market Basics
+        </button>
+        <button 
+          mat-raised-button 
+          [class.active]="selectedCategory === 'trading'"
+          (click)="selectCategory('trading')">
+          <mat-icon>trending_up</mat-icon>
+          Trading Education
+        </button>
+        <button 
+          mat-raised-button 
+          [class.active]="selectedCategory === 'risk'"
+          (click)="selectCategory('risk')">
+          <mat-icon>security</mat-icon>
+          Risk Management
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Topics Grid -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>{{ getCategoryTitle() }}</mat-card-title>
+      <mat-card-subtitle>Essential knowledge for successful trading</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="topics-grid">
+        <mat-card 
+          *ngFor="let topic of getCategoryTopics()" 
+          class="topic-card"
+          (click)="selectTopic(topic)">
+          <mat-card-header>
+            <mat-card-title>
+              <mat-icon>{{ topic.icon }}</mat-icon>
+              {{ topic.title }}
+            </mat-card-title>
+            <mat-card-subtitle>{{ topic.description }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="topic-meta">
+              <span class="difficulty-badge" [class]="getDifficultyColor(topic.difficulty)">
+                {{ topic.difficulty }}
+              </span>
+              <span class="duration">{{ topic.duration }}</span>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Learning Resources -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Learning Resources</mat-card-title>
+      <mat-card-subtitle>Interactive tools and materials to enhance your learning</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="resources-grid">
+        <mat-card 
+          *ngFor="let resource of learningResources" 
+          class="resource-card">
+          <mat-card-header>
+            <mat-card-title>
+              <mat-icon>{{ resource.icon }}</mat-icon>
+              {{ resource.title }}
+            </mat-card-title>
+            <mat-card-subtitle>{{ resource.description }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="resource-stats">
+              <div class="stat">
+                <span class="label">Available:</span>
+                <span class="value">{{ resource.count }}</span>
+              </div>
+              <div class="stat">
+                <span class="label">Duration:</span>
+                <span class="value">{{ resource.duration }}</span>
+              </div>
+            </div>
+            <button mat-raised-button color="primary" class="resource-button">
+              Start Learning
+            </button>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Featured Articles -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Featured Articles</mat-card-title>
+      <mat-card-subtitle>Latest insights and analysis from our experts</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="articles-list">
+        <div *ngFor="let article of featuredArticles" class="article-item">
+          <div class="article-content">
+            <h3 class="article-title">{{ article.title }}</h3>
+            <p class="article-summary">{{ article.summary }}</p>
+            <div class="article-meta">
+              <span class="author">{{ article.author }}</span>
+              <span class="date">{{ article.date }}</span>
+              <span class="read-time">{{ article.readTime }}</span>
+              <span class="category-badge" [class]="getDifficultyColor(article.category)">
+                {{ article.category }}
+              </span>
+            </div>
+          </div>
+          <button mat-icon-button color="primary">
+            <mat-icon>arrow_forward</mat-icon>
+          </button>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Learning Progress -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Your Learning Progress</mat-card-title>
+      <mat-card-subtitle>Track your educational journey</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="progress-stats">
+        <div class="progress-item">
+          <div class="progress-circle">
+            <span class="progress-value">75%</span>
+          </div>
+          <div class="progress-info">
+            <h4>Course Completion</h4>
+            <p>3 of 4 courses completed</p>
+          </div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-circle">
+            <span class="progress-value">12</span>
+          </div>
+          <div class="progress-info">
+            <h4>Articles Read</h4>
+            <p>This month</p>
+          </div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-circle">
+            <span class="progress-value">8</span>
+          </div>
+          <div class="progress-info">
+            <h4>Videos Watched</h4>
+            <p>Total hours: 6.5</p>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Quick Actions -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Quick Actions</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="quick-actions">
+        <button mat-raised-button color="primary" routerLink="/trading">
+          <mat-icon>add_shopping_cart</mat-icon>
+          Practice Trading
+        </button>
+        <button mat-raised-button color="accent" routerLink="/market">
+          <mat-icon>trending_up</mat-icon>
+          View Market Data
+        </button>
+        <button mat-raised-button color="warn" routerLink="/support">
+          <mat-icon>support_agent</mat-icon>
+          Get Help
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Topic Details Dialog -->
+  <div *ngIf="showTopicDetails" class="topic-details-overlay" (click)="closeTopicDetails()">
+    <div class="topic-details-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ selectedTopic?.title }}</h2>
+        <button mat-icon-button (click)="closeTopicDetails()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      <div class="modal-content" *ngIf="selectedTopic">
+        <div class="topic-header">
+          <mat-icon class="topic-icon">{{ selectedTopic.icon }}</mat-icon>
+          <div class="topic-info">
+            <h3>{{ selectedTopic.title }}</h3>
+            <p class="topic-description">{{ selectedTopic.description }}</p>
+            <div class="topic-meta">
+              <span class="difficulty-badge" [class]="getDifficultyColor(selectedTopic.difficulty)">
+                {{ selectedTopic.difficulty }}
+              </span>
+              <span class="duration">{{ selectedTopic.duration }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="topic-content">
+          <h4>Content</h4>
+          <p>{{ selectedTopic.content }}</p>
+        </div>
+        <div class="topic-actions">
+          <button mat-raised-button color="primary">
+            <mat-icon>play_circle</mat-icon>
+            Watch Video
+          </button>
+          <button mat-raised-button color="accent">
+            <mat-icon>description</mat-icon>
+            Read Full Article
+          </button>
+          <button mat-raised-button color="warn">
+            <mat-icon>quiz</mat-icon>
+            Take Quiz
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

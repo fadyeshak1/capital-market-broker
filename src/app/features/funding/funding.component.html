@@ -1,0 +1,463 @@
+<div class="funding-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <h1>Funding & Withdrawals</h1>
+    <p class="subtitle">Manage your account funding and withdrawals</p>
+  </div>
+
+  <!-- Account Balance Overview -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Account Balance</mat-card-title>
+      <mat-card-subtitle>Your current account status</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="balance-grid">
+        <div class="balance-card primary">
+          <div class="balance-header">
+            <h3>Total Balance</h3>
+            <mat-icon>account_balance_wallet</mat-icon>
+          </div>
+          <div class="balance-value">{{ formatCurrency(accountBalance.totalBalance) }}</div>
+          <div class="balance-subtitle">All funds in your account</div>
+        </div>
+
+        <div class="balance-card">
+          <div class="balance-header">
+            <h3>Available Balance</h3>
+            <mat-icon>account_balance</mat-icon>
+          </div>
+          <div class="balance-value">{{ formatCurrency(accountBalance.availableBalance) }}</div>
+          <div class="balance-subtitle">Ready for trading</div>
+        </div>
+
+        <div class="balance-card">
+          <div class="balance-header">
+            <h3>Buying Power</h3>
+            <mat-icon>trending_up</mat-icon>
+          </div>
+          <div class="balance-value">{{ formatCurrency(accountBalance.buyingPower) }}</div>
+          <div class="balance-subtitle">Available for trades</div>
+        </div>
+
+        <div class="balance-card">
+          <div class="balance-header">
+            <h3>Pending Transactions</h3>
+            <mat-icon>schedule</mat-icon>
+          </div>
+          <div class="balance-details">
+            <div class="pending-item">
+              <span>Deposits:</span>
+              <span class="positive">{{ formatCurrency(accountBalance.pendingDeposits) }}</span>
+            </div>
+            <div class="pending-item">
+              <span>Withdrawals:</span>
+              <span class="negative">{{ formatCurrency(accountBalance.pendingWithdrawals) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Quick Actions -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Quick Actions</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="quick-actions">
+        <button mat-raised-button color="primary" (click)="showDepositModal()">
+          <mat-icon>add</mat-icon>
+          Deposit Funds
+        </button>
+        <button mat-raised-button color="accent" (click)="showWithdrawalModal()">
+          <mat-icon>remove</mat-icon>
+          Withdraw Funds
+        </button>
+        <button mat-raised-button color="warn" (click)="showAddAccountModal()">
+          <mat-icon>account_balance</mat-icon>
+          Add Bank Account
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Payment Methods -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Payment Methods</mat-card-title>
+      <mat-card-subtitle>Available funding and withdrawal options</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="payment-methods-grid">
+        <mat-card 
+          *ngFor="let method of paymentMethods" 
+          class="payment-method-card"
+          [class]="method.status">
+          <mat-card-header>
+            <mat-card-title>
+              <mat-icon>{{ method.icon }}</mat-icon>
+              {{ method.type }}
+            </mat-card-title>
+            <mat-card-subtitle>{{ method.description }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="method-details">
+              <div class="detail-item">
+                <span class="label">Processing Time:</span>
+                <span class="value">{{ method.processingTime }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Min Amount:</span>
+                <span class="value">{{ formatCurrency(method.minAmount) }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Max Amount:</span>
+                <span class="value">{{ formatCurrency(method.maxAmount) }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Fees:</span>
+                <span class="value">{{ method.fees }}</span>
+              </div>
+            </div>
+            <div class="method-status">
+              <span class="status-badge" [class]="method.status">
+                {{ method.status === 'active' ? 'Available' : 'Unavailable' }}
+              </span>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Linked Bank Accounts -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Linked Bank Accounts</mat-card-title>
+      <mat-card-subtitle>Your connected bank accounts</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="bank-accounts-list">
+        <div *ngFor="let account of linkedAccounts" class="bank-account-item">
+          <div class="account-info">
+            <div class="account-details">
+              <h4>{{ account.bankName }}</h4>
+              <p>{{ account.accountType }} •••• {{ account.lastFour }}</p>
+            </div>
+            <div class="account-status">
+              <span class="status-badge" [class]="getAccountStatusColor(account.status)">
+                {{ account.status === 'verified' ? 'Verified' : 'Pending' }}
+              </span>
+              <span *ngIf="account.isDefault" class="default-badge">Default</span>
+            </div>
+          </div>
+          <div class="account-actions">
+            <button 
+              *ngIf="!account.isDefault" 
+              mat-button 
+              color="primary"
+              (click)="setDefaultAccount(account.id)">
+              Set Default
+            </button>
+            <button 
+              mat-button 
+              color="warn"
+              (click)="removeAccount(account.id)">
+              Remove
+            </button>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Recent Transactions -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Recent Transactions</mat-card-title>
+      <mat-card-subtitle>Your latest funding and withdrawal activity</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="transactions-table">
+        <table mat-table [dataSource]="recentTransactions" class="mat-elevation-z0">
+          <ng-container matColumnDef="type">
+            <th mat-header-cell *matHeaderCellDef>Type</th>
+            <td mat-cell *matCellDef="let transaction">
+              <div class="transaction-type" [class]="transaction.type.toLowerCase()">
+                <mat-icon>{{ getTransactionIcon(transaction.type) }}</mat-icon>
+                <span>{{ transaction.type }}</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="amount">
+            <th mat-header-cell *matHeaderCellDef>Amount</th>
+            <td mat-cell *matCellDef="let transaction">
+              <span [class]="transaction.type.toLowerCase()">
+                {{ transaction.type === 'Deposit' ? '+' : '-' }}{{ formatCurrency(transaction.amount) }}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="method">
+            <th mat-header-cell *matHeaderCellDef>Method</th>
+            <td mat-cell *matCellDef="let transaction">{{ transaction.method }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let transaction">
+              <span class="status-badge" [class]="getStatusColor(transaction.status)">
+                {{ transaction.status }}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="date">
+            <th mat-header-cell *matHeaderCellDef>Date</th>
+            <td mat-cell *matCellDef="let transaction">
+              <div class="transaction-date">
+                <span class="date">{{ transaction.date }}</span>
+                <span class="time">{{ transaction.time }}</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="reference">
+            <th mat-header-cell *matHeaderCellDef>Reference</th>
+            <td mat-cell *matCellDef="let transaction">{{ transaction.reference }}</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="['type', 'amount', 'method', 'status', 'date', 'reference']"></tr>
+          <tr mat-row *matRowDef="let row; columns: ['type', 'amount', 'method', 'status', 'date', 'reference'];"></tr>
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Deposit Modal -->
+  <div *ngIf="showDepositForm" class="modal-overlay" (click)="closeDepositForm()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Deposit Funds</h2>
+        <button mat-icon-button (click)="closeDepositForm()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      <form [formGroup]="depositForm" (ngSubmit)="submitDeposit()" class="funding-form">
+        <div class="form-section">
+          <h3>Payment Method</h3>
+          <div class="payment-methods-selection">
+            <button 
+              *ngFor="let method of getAvailablePaymentMethods()"
+              type="button"
+              mat-stroked-button
+              [class.selected]="selectedPaymentMethod?.type === method.type"
+              (click)="selectPaymentMethod(method)">
+              <mat-icon>{{ method.icon }}</mat-icon>
+              <div class="method-info">
+                <span class="method-name">{{ method.type }}</span>
+                <span class="method-desc">{{ method.description }}</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Deposit Details</h3>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Amount</mat-label>
+            <input matInput formControlName="amount" type="number" placeholder="Enter amount">
+            <mat-error *ngIf="depositForm.get('amount')?.hasError('required')">
+              Amount is required
+            </mat-error>
+            <mat-error *ngIf="depositForm.get('amount')?.hasError('min')">
+              Minimum amount is $10
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Bank Account</mat-label>
+            <mat-select formControlName="bankAccount">
+              <mat-option *ngFor="let account of getAvailableBankAccounts()" [value]="account.id">
+                {{ account.bankName }} - {{ account.accountType }} •••• {{ account.lastFour }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="depositForm.get('bankAccount')?.hasError('required')">
+              Bank account is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Description (Optional)</mat-label>
+            <input matInput formControlName="description" placeholder="Add a description">
+          </mat-form-field>
+
+          <div *ngIf="selectedPaymentMethod" class="payment-summary">
+            <h4>Payment Summary</h4>
+            <div class="summary-item">
+              <span>Amount:</span>
+              <span>{{ formatCurrency(depositForm.get('amount')?.value || 0) }}</span>
+            </div>
+            <div class="summary-item">
+              <span>Fee:</span>
+              <span>{{ formatCurrency(calculateFee(depositForm.get('amount')?.value || 0, selectedPaymentMethod)) }}</span>
+            </div>
+            <div class="summary-item total">
+              <span>Total:</span>
+              <span>{{ formatCurrency((depositForm.get('amount')?.value || 0) + calculateFee(depositForm.get('amount')?.value || 0, selectedPaymentMethod)) }}</span>
+            </div>
+            <div class="summary-item">
+              <span>Processing Time:</span>
+              <span>{{ getEstimatedProcessingTime(selectedPaymentMethod) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" mat-button (click)="closeDepositForm()">Cancel</button>
+          <button type="submit" mat-raised-button color="primary" [disabled]="!depositForm.valid">
+            Submit Deposit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Withdrawal Modal -->
+  <div *ngIf="showWithdrawalForm" class="modal-overlay" (click)="closeWithdrawalForm()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Withdraw Funds</h2>
+        <button mat-icon-button (click)="closeWithdrawalForm()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      <form [formGroup]="withdrawalForm" (ngSubmit)="submitWithdrawal()" class="funding-form">
+        <div class="form-section">
+          <h3>Withdrawal Details</h3>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Amount</mat-label>
+            <input matInput formControlName="amount" type="number" placeholder="Enter amount">
+            <mat-error *ngIf="withdrawalForm.get('amount')?.hasError('required')">
+              Amount is required
+            </mat-error>
+            <mat-error *ngIf="withdrawalForm.get('amount')?.hasError('min')">
+              Minimum amount is $10
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Payment Method</mat-label>
+            <mat-select formControlName="paymentMethod">
+              <mat-option *ngFor="let method of getAvailablePaymentMethods()" [value]="method.type">
+                {{ method.type }} - {{ method.description }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="withdrawalForm.get('paymentMethod')?.hasError('required')">
+              Payment method is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Bank Account</mat-label>
+            <mat-select formControlName="bankAccount">
+              <mat-option *ngFor="let account of getAvailableBankAccounts()" [value]="account.id">
+                {{ account.bankName }} - {{ account.accountType }} •••• {{ account.lastFour }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="withdrawalForm.get('bankAccount')?.hasError('required')">
+              Bank account is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Description (Optional)</mat-label>
+            <input matInput formControlName="description" placeholder="Add a description">
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" mat-button (click)="closeWithdrawalForm()">Cancel</button>
+          <button type="submit" mat-raised-button color="accent" [disabled]="!withdrawalForm.valid">
+            Submit Withdrawal
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Bank Account Modal -->
+  <div *ngIf="showAddAccountForm" class="modal-overlay" (click)="closeAddAccountForm()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Add Bank Account</h2>
+        <button mat-icon-button (click)="closeAddAccountForm()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      <form [formGroup]="addAccountForm" (ngSubmit)="submitAddAccount()" class="funding-form">
+        <div class="form-section">
+          <h3>Account Information</h3>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Bank Name</mat-label>
+            <input matInput formControlName="bankName" placeholder="Enter bank name">
+            <mat-error *ngIf="addAccountForm.get('bankName')?.hasError('required')">
+              Bank name is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Account Type</mat-label>
+            <mat-select formControlName="accountType">
+              <mat-option value="checking">Checking</mat-option>
+              <mat-option value="savings">Savings</mat-option>
+            </mat-select>
+            <mat-error *ngIf="addAccountForm.get('accountType')?.hasError('required')">
+              Account type is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Account Number</mat-label>
+            <input matInput formControlName="accountNumber" placeholder="Enter account number">
+            <mat-error *ngIf="addAccountForm.get('accountNumber')?.hasError('required')">
+              Account number is required
+            </mat-error>
+            <mat-error *ngIf="addAccountForm.get('accountNumber')?.hasError('minlength')">
+              Account number must be at least 8 characters
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Routing Number</mat-label>
+            <input matInput formControlName="routingNumber" placeholder="Enter routing number">
+            <mat-error *ngIf="addAccountForm.get('routingNumber')?.hasError('required')">
+              Routing number is required
+            </mat-error>
+            <mat-error *ngIf="addAccountForm.get('routingNumber')?.hasError('minlength')">
+              Routing number must be at least 9 characters
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Account Holder Name</mat-label>
+            <input matInput formControlName="accountHolderName" placeholder="Enter account holder name">
+            <mat-error *ngIf="addAccountForm.get('accountHolderName')?.hasError('required')">
+              Account holder name is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" mat-button (click)="closeAddAccountForm()">Cancel</button>
+          <button type="submit" mat-raised-button color="primary" [disabled]="!addAccountForm.valid">
+            Add Account
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div> 

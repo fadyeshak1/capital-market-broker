@@ -1,0 +1,603 @@
+.portfolio-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    padding: 1rem;
+  }
+}
+
+.header-section {
+  text-align: center;
+  margin-bottom: 3rem;
+
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+
+    @media (max-width: 768px) {
+      font-size: 2rem;
+    }
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+}
+
+.section-card {
+  margin-bottom: 3rem;
+
+  .mat-card-header {
+    margin-bottom: 1.5rem;
+
+    .mat-card-title {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .mat-card-subtitle {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+  }
+}
+
+// Portfolio Overview Grid
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.overview-card {
+  padding: 1.5rem;
+  background: var(--surface-color);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  &.primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    border-color: var(--primary-color);
+
+    .overview-header h3,
+    .overview-value {
+      color: white;
+    }
+
+    .overview-change {
+      color: rgba(255, 255, 255, 0.9);
+    }
+  }
+
+  .overview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+
+    h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    mat-icon {
+      color: var(--primary-color);
+      font-size: 1.5rem;
+    }
+  }
+
+  .overview-value {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .overview-change {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    mat-icon {
+      font-size: 1rem;
+    }
+
+    &.positive {
+      color: var(--success-color);
+    }
+
+    &.negative {
+      color: var(--warn-color);
+    }
+  }
+
+  .overview-subtitle {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+  }
+}
+
+// Holdings Table
+.holdings-table {
+  overflow-x: auto;
+
+  table {
+    width: 100%;
+
+    .mat-header-cell {
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--surface-color);
+    }
+
+    .mat-cell {
+      padding: 1rem 0.5rem;
+    }
+
+    .stock-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+
+      .symbol {
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .name {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+      }
+    }
+
+    .gain-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-weight: 500;
+
+      .gain-percent {
+        font-size: 0.8rem;
+        opacity: 0.8;
+      }
+
+      &.positive {
+        color: var(--success-color);
+      }
+
+      &.negative {
+        color: var(--warn-color);
+      }
+    }
+
+    .change-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-weight: 500;
+
+      mat-icon {
+        font-size: 1rem;
+      }
+
+      &.positive {
+        color: var(--success-color);
+      }
+
+      &.negative {
+        color: var(--warn-color);
+      }
+    }
+  }
+}
+
+// Trades Table
+.trades-table {
+  overflow-x: auto;
+
+  table {
+    width: 100%;
+
+    .mat-header-cell {
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--surface-color);
+    }
+
+    .mat-cell {
+      padding: 1rem 0.5rem;
+    }
+
+    .trade-date {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+
+      .date {
+        font-weight: 500;
+        color: var(--text-primary);
+      }
+
+      .time {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+      }
+    }
+
+    .action-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+
+      &.success {
+        background: var(--success-light);
+        color: var(--success-color);
+      }
+
+      &.warn {
+        background: var(--warn-light);
+        color: var(--warn-color);
+      }
+    }
+
+    .status-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+
+      &.success {
+        background: var(--success-light);
+        color: var(--success-color);
+      }
+
+      &.warn {
+        background: var(--warn-light);
+        color: var(--warn-color);
+      }
+    }
+
+    tr {
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: var(--hover-color);
+      }
+    }
+  }
+}
+
+// Analytics Grid
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+// Performers List
+.performers-list {
+  .performer-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .performer-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+
+      .symbol {
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .name {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+      }
+    }
+
+    .performer-gain {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.25rem;
+      font-weight: 500;
+
+      .gain-percent {
+        font-size: 0.8rem;
+        opacity: 0.8;
+      }
+
+      &.positive {
+        color: var(--success-color);
+      }
+
+      &.negative {
+        color: var(--warn-color);
+      }
+    }
+  }
+}
+
+// Sector List
+.sector-list {
+  .sector-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .sector-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+
+      .sector-color {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+      }
+
+      .sector-name {
+        font-weight: 500;
+        color: var(--text-primary);
+      }
+    }
+
+    .sector-details {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.25rem;
+
+      .sector-percentage {
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .sector-value {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+      }
+    }
+  }
+}
+
+// Risk Metrics Grid
+.risk-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.metric-item {
+  padding: 1.5rem;
+  background: var(--surface-color);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  text-align: center;
+
+  .metric-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+  }
+
+  .metric-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+
+    &.negative {
+      color: var(--warn-color);
+    }
+  }
+
+  .metric-description {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+}
+
+// Quick Actions
+.quick-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+
+    mat-icon {
+      font-size: 1.2rem;
+    }
+  }
+}
+
+// Trade Details Modal
+.trade-details-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.trade-details-modal {
+  background: var(--surface-color);
+  border-radius: 8px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+
+    h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+  }
+
+  .modal-content {
+    padding: 1.5rem;
+
+    .trade-detail-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-color);
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .label {
+        font-weight: 500;
+        color: var(--text-primary);
+      }
+
+      .value {
+        color: var(--text-secondary);
+        font-weight: 400;
+
+        &.action-badge {
+          padding: 0.25rem 0.75rem;
+          border-radius: 12px;
+          font-size: 0.8rem;
+          font-weight: 500;
+          text-transform: uppercase;
+
+          &.success {
+            background: var(--success-light);
+            color: var(--success-color);
+          }
+
+          &.warn {
+            background: var(--warn-light);
+            color: var(--warn-color);
+          }
+        }
+
+        &.status-badge {
+          padding: 0.25rem 0.75rem;
+          border-radius: 12px;
+          font-size: 0.8rem;
+          font-weight: 500;
+
+          &.success {
+            background: var(--success-light);
+            color: var(--success-color);
+          }
+
+          &.warn {
+            background: var(--warn-light);
+            color: var(--warn-color);
+          }
+        }
+      }
+    }
+  }
+}
+
+// Utility classes
+.positive {
+  color: var(--success-color);
+}
+
+.negative {
+  color: var(--warn-color);
+}
+
+// Dark theme overrides
+[data-theme="dark"] {
+  .overview-card {
+    background: var(--surface-dark);
+  }
+
+  .performers-list .performer-item,
+  .sector-list .sector-item {
+    border-bottom-color: var(--border-dark);
+  }
+
+  .metric-item {
+    background: var(--surface-dark);
+  }
+
+  .trade-details-modal {
+    background: var(--surface-dark);
+  }
+} 

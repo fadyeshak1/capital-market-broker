@@ -1,0 +1,262 @@
+<div class="market-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <h1>Market Information</h1>
+    <p class="subtitle">Real-time market data and stock information</p>
+    <p class="date">{{ marketOverview.date }}</p>
+  </div>
+
+  <!-- Market Overview Section -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Market Overview</mat-card-title>
+      <mat-card-subtitle>Major indices performance</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="market-indices-grid">
+        <div class="index-card">
+          <div class="index-header">
+            <h3>Dow Jones</h3>
+            <span class="index-value">{{ formatNumber(marketOverview.dowJones.value) }}</span>
+          </div>
+          <div class="index-change" [class]="getChangeColor(marketOverview.dowJones.change)">
+            <mat-icon>{{ getChangeIcon(marketOverview.dowJones.change) }}</mat-icon>
+            <span>{{ formatNumber(marketOverview.dowJones.change) }} ({{ formatNumber(marketOverview.dowJones.changePercent) }}%)</span>
+          </div>
+        </div>
+
+        <div class="index-card">
+          <div class="index-header">
+            <h3>NASDAQ</h3>
+            <span class="index-value">{{ formatNumber(marketOverview.nasdaq.value) }}</span>
+          </div>
+          <div class="index-change" [class]="getChangeColor(marketOverview.nasdaq.change)">
+            <mat-icon>{{ getChangeIcon(marketOverview.nasdaq.change) }}</mat-icon>
+            <span>{{ formatNumber(marketOverview.nasdaq.change) }} ({{ formatNumber(marketOverview.nasdaq.changePercent) }}%)</span>
+          </div>
+        </div>
+
+        <div class="index-card">
+          <div class="index-header">
+            <h3>S&P 500</h3>
+            <span class="index-value">{{ formatNumber(marketOverview.sAndP500.value) }}</span>
+          </div>
+          <div class="index-change" [class]="getChangeColor(marketOverview.sAndP500.change)">
+            <mat-icon>{{ getChangeIcon(marketOverview.sAndP500.change) }}</mat-icon>
+            <span>{{ formatNumber(marketOverview.sAndP500.change) }} ({{ formatNumber(marketOverview.sAndP500.changePercent) }}%)</span>
+          </div>
+        </div>
+
+        <div class="index-card">
+          <div class="index-header">
+            <h3>VIX</h3>
+            <span class="index-value">{{ formatNumber(marketOverview.vix.value) }}</span>
+          </div>
+          <div class="index-change" [class]="getChangeColor(marketOverview.vix.change)">
+            <mat-icon>{{ getChangeIcon(marketOverview.vix.change) }}</mat-icon>
+            <span>{{ formatNumber(marketOverview.vix.change) }} ({{ formatNumber(marketOverview.vix.changePercent) }}%)</span>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Stock Search Section -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Stock Search</mat-card-title>
+      <mat-card-subtitle>Search for stocks by symbol or company name</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="search-container">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Search stocks</mat-label>
+          <input matInput [formControl]="searchControl" placeholder="Enter stock symbol or company name">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <div class="search-results" *ngIf="searchControl.value">
+          <mat-list>
+            <mat-list-item 
+              *ngFor="let stock of filteredStocks | async" 
+              (click)="selectStock(stock)"
+              class="search-result-item">
+              <div class="stock-info">
+                <span class="stock-symbol">{{ stock.symbol }}</span>
+                <span class="stock-name">{{ stock.name }}</span>
+              </div>
+              <mat-icon matListItemIcon>arrow_forward</mat-icon>
+            </mat-list-item>
+          </mat-list>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Live Stock Prices Section -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Live Stock Prices</mat-card-title>
+      <mat-card-subtitle>Real-time stock quotes</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="stocks-table">
+        <table mat-table [dataSource]="liveStocks" class="mat-elevation-z0">
+          <ng-container matColumnDef="symbol">
+            <th mat-header-cell *matHeaderCellDef>Symbol</th>
+            <td mat-cell *matCellDef="let stock">
+              <div class="stock-symbol-cell">
+                <span class="symbol">{{ stock.symbol }}</span>
+                <span class="name">{{ stock.name }}</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="price">
+            <th mat-header-cell *matHeaderCellDef>Price</th>
+            <td mat-cell *matCellDef="let stock">${{ formatNumber(stock.price) }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="change">
+            <th mat-header-cell *matHeaderCellDef>Change</th>
+            <td mat-cell *matCellDef="let stock">
+              <div class="change-cell" [class]="getChangeColor(stock.change)">
+                <mat-icon>{{ getChangeIcon(stock.change) }}</mat-icon>
+                <span>${{ formatNumber(stock.change) }}</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="changePercent">
+            <th mat-header-cell *matHeaderCellDef>% Change</th>
+            <td mat-cell *matCellDef="let stock">
+              <span [class]="getChangeColor(stock.change)">{{ formatNumber(stock.changePercent) }}%</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="volume">
+            <th mat-header-cell *matHeaderCellDef>Volume</th>
+            <td mat-cell *matCellDef="let stock">{{ stock.volume }}</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="['symbol', 'price', 'change', 'changePercent', 'volume']"></tr>
+          <tr mat-row *matRowDef="let row; columns: ['symbol', 'price', 'change', 'changePercent', 'volume'];"></tr>
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Top Gainers and Losers Section -->
+  <div class="gainers-losers-grid">
+    <!-- Top Gainers -->
+    <mat-card class="section-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon class="positive">trending_up</mat-icon>
+          Top Gainers
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stock-list">
+          <div *ngFor="let stock of topGainers" class="stock-item">
+            <div class="stock-info">
+              <span class="symbol">{{ stock.symbol }}</span>
+              <span class="name">{{ stock.name }}</span>
+            </div>
+            <div class="stock-price">
+              <span class="price">${{ formatNumber(stock.price) }}</span>
+              <span class="change positive">+${{ formatNumber(stock.change) }} (+{{ formatNumber(stock.changePercent) }}%)</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Top Losers -->
+    <mat-card class="section-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon class="negative">trending_down</mat-icon>
+          Top Losers
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stock-list">
+          <div *ngFor="let stock of topLosers" class="stock-item">
+            <div class="stock-info">
+              <span class="symbol">{{ stock.symbol }}</span>
+              <span class="name">{{ stock.name }}</span>
+            </div>
+            <div class="stock-price">
+              <span class="price">${{ formatNumber(stock.price) }}</span>
+              <span class="change negative">${{ formatNumber(stock.change) }} ({{ formatNumber(stock.changePercent) }}%)</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Sector Performance Section -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Sector Performance</mat-card-title>
+      <mat-card-subtitle>Today's sector performance</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="sectors-grid">
+        <div *ngFor="let sector of sectorPerformance" class="sector-item">
+          <div class="sector-header">
+            <span class="sector-name">{{ sector.sector }}</span>
+            <div class="sector-change" [class]="getChangeColor(sector.change)">
+              <mat-icon>{{ getChangeIcon(sector.change) }}</mat-icon>
+              <span>{{ formatNumber(sector.change) }}%</span>
+            </div>
+          </div>
+          <mat-progress-bar 
+            [value]="getAbsValue(sector.changePercent) * 10" 
+            [color]="sector.change >= 0 ? 'primary' : 'warn'">
+          </mat-progress-bar>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Market News Section -->
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Market News</mat-card-title>
+      <mat-card-subtitle>Latest market updates and analysis</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="news-list">
+        <div *ngFor="let news of marketNews" class="news-item" [class]="getNewsImpactClass(news.impact)">
+          <div class="news-content">
+            <h4 class="news-title">{{ news.title }}</h4>
+            <p class="news-summary">{{ news.summary }}</p>
+            <span class="news-time">{{ news.time }}</span>
+          </div>
+          <mat-icon class="news-icon">
+            {{ news.impact === 'positive' ? 'trending_up' : 'trending_down' }}
+          </mat-icon>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Stock Details Dialog -->
+  <div *ngIf="showStockDetails" class="stock-details-overlay" (click)="closeStockDetails()">
+    <div class="stock-details-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ selectedStock?.symbol }} - {{ selectedStock?.name }}</h2>
+        <button mat-icon-button (click)="closeStockDetails()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      <div class="modal-content">
+        <p>Detailed stock information and charts would be displayed here.</p>
+        <p>This is a placeholder for future implementation of detailed stock analysis, charts, and trading options.</p>
+      </div>
+    </div>
+  </div>
+</div> 

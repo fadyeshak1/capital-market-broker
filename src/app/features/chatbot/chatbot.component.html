@@ -1,0 +1,85 @@
+<div class="chatbot-container">
+  <!-- Chat Toggle Button -->
+  <button mat-fab color="primary" class="chat-toggle" (click)="toggleChat()" *ngIf="!isOpen">
+    <mat-icon>chat</mat-icon>
+  </button>
+
+  <!-- Chat Window -->
+  <div class="chat-window" *ngIf="isOpen">
+    <!-- Chat Header -->
+    <div class="chat-header">
+      <div class="chat-title">
+        <mat-icon>smart_toy</mat-icon>
+        <span>Capital Market Assistant</span>
+      </div>
+      <button mat-icon-button (click)="toggleChat()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <!-- Chat Messages -->
+    <div class="chat-messages" #chatMessages>
+      <div *ngFor="let message of messages" 
+           class="message" 
+           [ngClass]="message.sender">
+        
+        <!-- User Message -->
+        <div *ngIf="message.sender === 'user'" class="message-content user-message">
+          <div class="message-bubble">
+            {{ message.text }}
+          </div>
+          <div class="message-time">
+            {{ message.timestamp | date:'shortTime' }}
+          </div>
+        </div>
+
+        <!-- Bot Message -->
+        <div *ngIf="message.sender === 'bot'" class="message-content bot-message">
+          <div class="message-bubble">
+            {{ message.text }}
+          </div>
+          <div class="message-time">
+            {{ message.timestamp | date:'shortTime' }}
+          </div>
+          
+          <!-- Quick Replies -->
+          <div class="quick-replies" *ngIf="message.quickReplies && message.quickReplies.length > 0">
+            <button mat-stroked-button 
+                    *ngFor="let reply of message.quickReplies"
+                    (click)="sendQuickReply(reply)"
+                    class="quick-reply-btn">
+              {{ reply }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading Indicator -->
+      <div class="message bot-message" *ngIf="isLoading">
+        <div class="message-content">
+          <div class="message-bubble loading">
+            <mat-spinner diameter="20"></mat-spinner>
+            <span>Typing...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Input -->
+    <div class="chat-input">
+      <mat-form-field appearance="outline" class="message-input">
+        <input matInput 
+               [formControl]="messageInput"
+               placeholder="Type your message..."
+               (keyup.enter)="sendMessage()">
+        <mat-icon matSuffix>send</mat-icon>
+      </mat-form-field>
+      <button mat-icon-button 
+              color="primary" 
+              (click)="sendMessage()"
+              [disabled]="!messageInput.value?.trim()">
+        <mat-icon>send</mat-icon>
+      </button>
+    </div>
+  </div>
+</div> 

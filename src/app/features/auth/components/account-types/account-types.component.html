@@ -1,0 +1,199 @@
+<div class="account-types-container">
+  <div class="account-types-header">
+    <h1>Choose Your Account Type</h1>
+    <p>Select the account type that best suits your trading needs and investment goals</p>
+  </div>
+
+  <div class="account-types-grid">
+    <div 
+      *ngFor="let accountType of accountTypes" 
+      class="account-type-card"
+      [class.selected]="selectedAccountType === accountType.id"
+      (click)="selectAccountType(accountType.id)">
+      
+      <div class="account-type-header">
+        <div class="account-icon" [style.background-color]="accountType.color">
+          <mat-icon>{{ accountType.icon }}</mat-icon>
+        </div>
+        <div class="account-info">
+          <h3>{{ accountType.name }}</h3>
+          <p>{{ accountType.description }}</p>
+        </div>
+        <div class="selection-indicator" *ngIf="selectedAccountType === accountType.id">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+      </div>
+
+      <div class="account-details" *ngIf="selectedAccountType === accountType.id">
+        <div class="details-section">
+          <h4>
+            <mat-icon>star</mat-icon>
+            Key Features
+          </h4>
+          <ul>
+            <li *ngFor="let feature of accountType.features">{{ feature }}</li>
+          </ul>
+        </div>
+
+        <div class="details-section">
+          <h4>
+            <mat-icon>assignment</mat-icon>
+            Requirements
+          </h4>
+          <ul>
+            <li *ngFor="let requirement of accountType.requirements">{{ requirement }}</li>
+          </ul>
+        </div>
+
+        <div class="details-section">
+          <h4>
+            <mat-icon>attach_money</mat-icon>
+            Fees & Charges
+          </h4>
+          <div class="fees-grid">
+            <div class="fee-item">
+              <span class="fee-label">Commission:</span>
+              <span class="fee-value">{{ accountType.fees.commission }}</span>
+            </div>
+            <div class="fee-item">
+              <span class="fee-label">Platform:</span>
+              <span class="fee-value">{{ accountType.fees.platform }}</span>
+            </div>
+            <div class="fee-item">
+              <span class="fee-label">Withdrawal:</span>
+              <span class="fee-value">{{ accountType.fees.withdrawal }}</span>
+            </div>
+            <div class="fee-item">
+              <span class="fee-label">Inactivity:</span>
+              <span class="fee-value">{{ accountType.fees.inactivity }}</span>
+            </div>
+            <div class="fee-item" *ngIf="accountType.fees.iraMaintenance">
+              <span class="fee-label">IRA Maintenance:</span>
+              <span class="fee-value">{{ accountType.fees.iraMaintenance }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="account-selection-actions" *ngIf="selectedAccountType">
+    <div class="selected-account-summary">
+      <h3>Selected Account: {{ getSelectedAccount()?.name }}</h3>
+      <p>{{ getSelectedAccount()?.description }}</p>
+    </div>
+    
+    <div class="action-buttons">
+      <button 
+        mat-stroked-button 
+        (click)="compareAccounts()"
+        class="action-button">
+        <mat-icon>compare</mat-icon>
+        Compare All Accounts
+      </button>
+      
+      <button 
+        mat-raised-button 
+        color="primary" 
+        (click)="proceedToRegistration()"
+        class="action-button">
+        <mat-icon>arrow_forward</mat-icon>
+        Proceed to Registration
+      </button>
+    </div>
+  </div>
+
+  <div class="help-section">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>help</mat-icon>
+          Need Help Choosing?
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>Not sure which account type is right for you? Our team is here to help!</p>
+        <div class="help-options">
+          <div class="help-option">
+            <mat-icon>chat</mat-icon>
+            <div>
+              <h4>Live Chat</h4>
+              <p>Chat with our support team 24/7</p>
+            </div>
+          </div>
+          <div class="help-option">
+            <mat-icon>phone</mat-icon>
+            <div>
+              <h4>Call Us</h4>
+              <p>Speak with an account specialist</p>
+            </div>
+          </div>
+          <div class="help-option">
+            <mat-icon>email</mat-icon>
+            <div>
+              <h4>Email Support</h4>
+              <p>Get detailed guidance via email</p>
+            </div>
+          </div>
+        </div>
+        <button 
+          mat-raised-button 
+          color="accent" 
+          (click)="contactSupport()"
+          class="contact-support-button">
+          <mat-icon>support_agent</mat-icon>
+          Contact Support
+        </button>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="account-comparison-section">
+    <h2>Account Type Comparison</h2>
+    <div class="comparison-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th *ngFor="let accountType of accountTypes">{{ accountType.name }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Commission Rate</td>
+            <td *ngFor="let accountType of accountTypes">{{ accountType.fees.commission }}</td>
+          </tr>
+          <tr>
+            <td>Platform Fee</td>
+            <td *ngFor="let accountType of accountTypes">{{ accountType.fees.platform }}</td>
+          </tr>
+          <tr>
+            <td>Withdrawal Fee</td>
+            <td *ngFor="let accountType of accountTypes">{{ accountType.fees.withdrawal }}</td>
+          </tr>
+          <tr>
+            <td>Minimum Age</td>
+            <td>18 years</td>
+            <td>N/A</td>
+            <td>18 years</td>
+            <td>18 years</td>
+          </tr>
+          <tr>
+            <td>Multi-user Access</td>
+            <td>No</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>Tax Advantages</td>
+            <td>No</td>
+            <td>No</td>
+            <td>No</td>
+            <td>Yes</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div> 
